@@ -1,0 +1,489 @@
+{
+  "show": {
+    "title": "2024-25 Prisketballdaas",
+    "meta": "",
+    "format": "隊伍團拆",
+    "host": "CardBeamz"
+  },
+  "bounty": "限量10張以下:500",
+  "current": {
+    "kicker": "正在開出",
+    "title": "123213",
+    "subtitle": "",
+    "at": 1797319949690,
+    "spotId": ""
+  },
+  "recent": [
+    {
+      "title": "LeBron James",
+      "subtitle": "湖人 Lakers · Silver Prizm",
+      "at": 1,
+      "spotId": "lal"
+    },
+    {
+      "title": "Stephen Curry",
+      "subtitle": "勇士 Warriors · Base Prizm",
+      "at": 2,
+      "spotId": "gsw"
+    },
+    {
+      "title": "Jayson Tatum",
+      "subtitle": "塞爾提克 Celtics · Ice Prizm",
+      "at": 3,
+      "spotId": "bos"
+    }
+  ],
+  "spots": [],
+  "groups": [
+    {
+      "id": "g1",
+      "code": "101團",
+      "bounty": "限量10張以下:500 / 限量1張 1000 / SSP 1000",
+      "sold": 19,
+      "open": 11,
+      "spots": [
+        {
+          "id": "phi",
+          "name": "七六人 76ers",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff4d6d"
+        },
+        {
+          "id": "mil",
+          "name": "公鹿 Bucks",
+          "buyer": "阿凱",
+          "status": "sold",
+          "color": "#3ddc84"
+        },
+        {
+          "id": "chi",
+          "name": "公牛 Bulls",
+          "buyer": "Mina",
+          "status": "sold",
+          "color": "#ff3b3b"
+        },
+        {
+          "id": "cle",
+          "name": "騎士 Cavaliers",
+          "buyer": "小宇",
+          "status": "sold",
+          "color": "#ff3355"
+        },
+        {
+          "id": "bos",
+          "name": "塞爾提克 Celtics",
+          "buyer": "阿明",
+          "status": "sold",
+          "color": "#41d36a"
+        },
+        {
+          "id": "lac",
+          "name": "快艇 Clippers",
+          "buyer": "Jay",
+          "status": "sold",
+          "color": "#ff5a7a"
+        },
+        {
+          "id": "mem",
+          "name": "灰熊 Grizzlies",
+          "buyer": "老高",
+          "status": "sold",
+          "color": "#7aa2ff"
+        },
+        {
+          "id": "atl",
+          "name": "老鷹 Hawks",
+          "buyer": "七七",
+          "status": "sold",
+          "color": "#ff4d4d"
+        },
+        {
+          "id": "mia",
+          "name": "熱火 Heat",
+          "buyer": "Ken",
+          "status": "sold",
+          "color": "#ff3355"
+        },
+        {
+          "id": "cha",
+          "name": "黃蜂 Hornets",
+          "buyer": "阿哲",
+          "status": "sold",
+          "color": "#7b61ff"
+        },
+        {
+          "id": "uta",
+          "name": "爵士 Jazz",
+          "buyer": "波波",
+          "status": "sold",
+          "color": "#ffe14a"
+        },
+        {
+          "id": "sac",
+          "name": "國王 Kings",
+          "buyer": "Rui",
+          "status": "sold",
+          "color": "#b388ff"
+        },
+        {
+          "id": "nyk",
+          "name": "尼克 Knicks",
+          "buyer": "小安",
+          "status": "sold",
+          "color": "#ff8a2a"
+        },
+        {
+          "id": "lal",
+          "name": "湖人 Lakers",
+          "buyer": "小杰",
+          "status": "sold",
+          "color": "#c77dff"
+        },
+        {
+          "id": "orl",
+          "name": "魔術 Magic",
+          "buyer": "Max",
+          "status": "sold",
+          "color": "#00c2ff"
+        },
+        {
+          "id": "dal",
+          "name": "獨行俠 Mavericks",
+          "buyer": "葉子",
+          "status": "sold",
+          "color": "#3d8dff"
+        },
+        {
+          "id": "bkn",
+          "name": "籃網 Nets",
+          "buyer": "阿輝",
+          "status": "sold",
+          "color": "#c5ced9"
+        },
+        {
+          "id": "den",
+          "name": "金塊 Nuggets",
+          "buyer": "咚咚",
+          "status": "sold",
+          "color": "#ffd24a"
+        },
+        {
+          "id": "ind",
+          "name": "溜馬 Pacers",
+          "buyer": "Nia",
+          "status": "sold",
+          "color": "#ffe14a"
+        },
+        {
+          "id": "nop",
+          "name": "鵜鶘 Pelicans",
+          "buyer": "",
+          "status": "open",
+          "color": "#d7a15a"
+        },
+        {
+          "id": "det",
+          "name": "活塞 Pistons",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff4d6d"
+        },
+        {
+          "id": "tor",
+          "name": "暴龍 Raptors",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff2a2a"
+        },
+        {
+          "id": "hou",
+          "name": "火箭 Rockets",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3b3b"
+        },
+        {
+          "id": "sas",
+          "name": "馬刺 Spurs",
+          "buyer": "",
+          "status": "open",
+          "color": "#e6e8ec"
+        },
+        {
+          "id": "phx",
+          "name": "太陽 Suns",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff7a18"
+        },
+        {
+          "id": "okc",
+          "name": "雷霆 Thunder",
+          "buyer": "",
+          "status": "open",
+          "color": "#4db2ff"
+        },
+        {
+          "id": "min",
+          "name": "灰狼 Timberwolves",
+          "buyer": "",
+          "status": "open",
+          "color": "#6aa8ff"
+        },
+        {
+          "id": "por",
+          "name": "拓荒者 Trail Blazers",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3b3b"
+        },
+        {
+          "id": "gsw",
+          "name": "勇士 Warriors",
+          "buyer": "安安",
+          "status": "sold",
+          "color": "#3d7eff"
+        },
+        {
+          "id": "was",
+          "name": "巫師 Wizards",
+          "buyer": "",
+          "status": "open",
+          "color": "#d4a017"
+        }
+      ]
+    },
+    {
+      "id": "s6ohrz3",
+      "code": "102團",
+      "bounty": "限量10張以下:500 / 限量1張 1000 ",
+      "sold": 0,
+      "open": 30,
+      "spots": [
+        {
+          "id": "n1",
+          "name": "01",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n2",
+          "name": "02",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n3",
+          "name": "03",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n4",
+          "name": "04",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n5",
+          "name": "05",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n6",
+          "name": "06",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n7",
+          "name": "07",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n8",
+          "name": "08",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n9",
+          "name": "09",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n10",
+          "name": "10",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n11",
+          "name": "11",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n12",
+          "name": "12",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n13",
+          "name": "13",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n14",
+          "name": "14",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n15",
+          "name": "15",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n16",
+          "name": "16",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n17",
+          "name": "17",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n18",
+          "name": "18",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n19",
+          "name": "19",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n20",
+          "name": "20",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n21",
+          "name": "21",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n22",
+          "name": "22",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n23",
+          "name": "23",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n24",
+          "name": "24",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n25",
+          "name": "25",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n26",
+          "name": "26",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n27",
+          "name": "27",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n28",
+          "name": "28",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n29",
+          "name": "29",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        },
+        {
+          "id": "n30",
+          "name": "30",
+          "buyer": "",
+          "status": "open",
+          "color": "#ff3dce"
+        }
+      ]
+    },
+    {
+      "id": "svb7pyr",
+      "code": "103團",
+      "bounty": "限量10張以下:500",
+      "sold": 0,
+      "open": 0,
+      "spots": []
+    }
+  ],
+  "activeGroupId": "svb7pyr",
+  "screen": "live",
+  "sold": 0,
+  "open": 0
+}

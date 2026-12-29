@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>CardBeamz 團拆畫面</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oxanium:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/overlay.css">
+</head>
+<body>
+  <div id="link-badge" hidden>控制台沒有連上</div>
+  <div class="viewport">
+    <div class="stage" id="stage">
+      <div class="frame frame-top"></div>
+      <div class="frame frame-left"></div>
+      <div class="frame frame-bottom"></div>
+      <header class="top panel">
+        <div class="brand">
+          <div class="logo-wrap">
+            <img src="assets/logo.png" alt="CardBeamz" draggable="false">
+          </div>
+          <div>
+            <div class="brand-name">CARDBEAMZ</div>
+            <div class="brand-sub">團拆直播</div>
+          </div>
+        </div>
+        <div class="top-center">
+          <div class="eyebrow" data-format>正在進行</div>
+          <div class="show-title" data-title>團拆直播</div>
+        </div>
+        <div class="top-meta">
+          <div class="chip" data-meta></div>
+          <div class="live"><i></i>LIVE</div>
+        </div>
+      </header>
+
+      <div class="leftcol">
+        <div class="cam-frame">
+          <div class="cam-hint">臉部鏡頭</div>
+          <div class="cam-badge">CAM</div>
+        </div>
+        <div class="line-qr">
+          <img src="/photos/LINEQRCODE/S__10567743.jpg" alt="LINE QR code" draggable="false">
+        </div>
+        <div class="marquee" data-marquee hidden>
+          <img class="slide" alt="" draggable="false">
+          <img class="slide" alt="" draggable="false">
+        </div>
+      </div>
+
+      <div class="excel-note">
+        <b>Excel</b>
+        <span>正式播出時這裡是透明的</span>
+      </div>
+
+      <footer class="bottom panel">
+        <div class="bounty-code" data-bounty-code>團號</div>
+        <div class="bounty-count"><b data-sold>0</b><span>已售</span></div>
+        <div class="bounty-count"><b data-open>0</b><span>未售</span></div>
+        <div class="bounty-label">BOUNTY</div>
+        <div class="bounty-text" data-bounty></div>
+      </footer>
+
+      <div class="preview-note">
+        <b>拆卡區</b>
+        <span>正式播出時這裡是透明的</span>
+      </div>
+
+      <div class="intermission" data-screen hidden>
+        <img class="intermission-logo" src="assets/logo.png" alt="" draggable="false">
+        <div class="intermission-brand">CARDBEAMZ</div>
+        <div class="intermission-copy">
+          <div class="intermission-kicker" data-screen-kicker></div>
+          <div class="intermission-title" data-screen-title></div>
+          <div class="intermission-show" data-screen-show hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+photos/*
+!photos/LINEQRCODE/
+data/cloudinary.json
+data/photos.json
+__pycache__/
+*.tmp

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>CardBeamz 團拆控制台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="desk-head">
+      <img src="assets/logo.png" alt="CardBeamz">
+      <div>
+        <p>CARDBEAMZ</p>
+        <h1>團拆控制台</h1>
+      </div>
+      <div id="status">讀取中…</div>
+    </header>
+
+    <p class="banner">開播前改成這一團的標題、已售和未售，OBS 會跟著變。</p>
+
+    <div class="screen-switch" id="screen-switch">
+      <button type="button" class="btn" data-screen="live">團拆畫面</button>
+      <button type="button" class="btn" data-screen="soon">開播準備中</button>
+      <button type="button" class="btn" data-screen="brb">休息中</button>
+      <button type="button" class="btn" data-screen="end">直播結束</button>
+    </div>
+    <p class="muted screen-hint">按一下，同一個 OBS 來源會整面換成這個畫面。</p>
+
+    <div class="layout">
+      <section class="card">
+        <h2>這一團</h2>
+        <div class="fields">
+          <label>標題<input id="show-title" data-show="title" autocomplete="off" placeholder="2024-25 Prizm Basketball"></label>
+          <label>補充<input id="show-meta" data-show="meta" autocomplete="off" placeholder="Hobby Case × 1"></label>
+          <label>形式<input id="show-format" data-show="format" autocomplete="off" placeholder="隊伍團拆"></label>
+        </div>
+        <p class="muted">改完會立刻出現在 OBS，不用重整來源。</p>
+      </section>
+
+      <section class="card">
+        <h2>開出一張</h2>
+        <div class="stack">
+          <label>卡片名稱<input id="hit-title" autocomplete="off" placeholder="LeBron James"></label>
+          <label>備註<input id="hit-note" autocomplete="off" placeholder="可不填"></label>
+          <button id="hit-send" class="btn primary" type="button">送出這張</button>
+        </div>
+        <p class="muted">在卡片名稱按 Enter 也會送出。同一格可以連開好幾張。</p>
+      </section>
+
+      <aside class="card monitor-card">
+        <div class="monitor-bar">
+          <h2>OBS 預覽</h2>
+          <label class="preview-zoom">縮放
+            <input id="preview-zoom" type="range" min="40" max="100" value="100">
+            <span id="preview-zoom-label">100%</span>
+          </label>
+        </div>
+        <div class="monitor">
+          <iframe src="/overlay.html?preview=1" title="畫面預覽"></iframe>
+        </div>
+        <ol class="steps">
+          <li>OBS 來源選 Browser，貼下面的網址。不要加上 preview。</li>
+          <li>寬度 1920、高度 1080，這個來源放最上層。</li>
+          <li>拆卡鏡頭放最底層，不要鋪滿。只放在中間空窗：X 336、Y 134、寬 1044、高 830。</li>
+          <li>臉部鏡頭放中間層，對齊左上角粉框：X 20、Y 134、寬 300、高 220。</li>
+          <li>Excel 用視窗擷取，放在拆卡鏡頭上面、瀏覽器下面：X 1380、Y 134、寬 520、高 830。</li>
+        </ol>
+        <label>瀏覽器來源網址<input id="obs-url" readonly value="http://127.0.0.1:8765/overlay.html"></label>
+      </aside>
+
+      <section class="card photo-card">
+        <h2>左側照片輪播</h2>
+        <div class="photo-fields">
+          <label>照片資料夾<input id="photo-folder" autocomplete="off" spellcheck="false" placeholder="留空就用專案裡的 photos 資料夾"></label>
+          <button type="button" class="btn" id="photo-save">使用這個資料夾</button>
+        </div>
+        <p class="muted" id="photo-status"></p>
+      </section>
+
+      <section class="card spots-card">
+        <h2>坑位</h2>
+        <div class="group-tabs" id="group-tabs"></div>
+        <div class="group-edit">
+          <label>團號<input id="group-code" data-group-code autocomplete="off" placeholder="例如 101 或 晚場"></label>
+          <button type="button" class="btn" id="add-group">加一團</button>
+          <button type="button" class="btn danger" id="remove-group">移除此團</button>
+        </div>
+        <p class="muted">最多三團。團號、已售、未售和 BOUNTY 會一起顯示在下方，並跟著輪流切換。團號可以打中文。</p>
+        <label class="group-bounty">這一團 BOUNTY<input id="bounty" data-bounty autocomplete="off" placeholder="湖人 Silver $80 · 勇士 Auto $120 · 任何 Kaboom $200"></label>
+        <div class="count-fields">
+          <label>已售<input id="sold-count" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label>未售<input id="open-count" type="number" min="0" step="1" inputmode="numeric"></label>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="js/control.js"></script>
+</body>
+</html>
