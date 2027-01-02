@@ -141,22 +141,16 @@ button, input, select { font-family: inherit; }
 }
 
 .brand-name {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
+  font-family: "Oxanium", "Noto Sans TC", sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1;
-  background: linear-gradient(90deg, #fff 0%, #ff8ae4 100%);
+  background: linear-gradient(90deg, #fff 0%, #ffe4f8 38%, #ff86e6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.brand-sub {
-  margin-top: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  color: #ffb6ea;
+  filter: drop-shadow(0 0 10px rgba(255, 80, 210, 0.45));
 }
 
 .top-center {
@@ -169,15 +163,7 @@ button, input, select { font-family: inherit; }
   pointer-events: none;
 }
 
-.eyebrow {
-  color: #ff8ae4;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.32em;
-}
-
 .show-title {
-  margin-top: 4px;
   font-size: 30px;
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -526,7 +512,7 @@ body.preview .preview-note { display: block; }
   margin-top: 22px;
   font-size: 22px;
   font-weight: 900;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.08em;
   color: #ff8ae4;
 }
 

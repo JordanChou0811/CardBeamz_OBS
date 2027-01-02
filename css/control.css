@@ -42,7 +42,7 @@ button, input, select { font-family: inherit; }
   color: var(--pink);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.04em;
 }
 
 .desk-head h1 { margin: 2px 0 0; font-size: 28px; }
@@ -137,8 +137,7 @@ input:focus, select:focus {
   box-shadow: 0 0 0 3px rgba(255, 60, 200, 0.18);
 }
 
-#bounty,
-#hit-title {
+#bounty {
   height: 52px;
   font-size: 18px;
   font-weight: 800;
@@ -390,13 +389,6 @@ input[readonly] { color: #ffd2f4; }
 
 .ritem b { display: block; font-size: 14px; }
 .ritem span { color: var(--muted); font-size: 12px; }
-
-.shake { animation: shake 0.35s linear; }
-
-@keyframes shake {
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
-}
 
 @media (max-width: 1180px) {
   .layout { grid-template-columns: 1fr 1fr; }

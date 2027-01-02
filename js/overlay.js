@@ -138,7 +138,6 @@ function startGroupRotate() {
 
 function render(state) {
   const show = state.show || {};
-  text("[data-format]", show.format || "團拆");
   text("[data-title]", show.title || "團拆直播");
   const meta = document.querySelector("[data-meta]");
   meta.textContent = show.meta || "";

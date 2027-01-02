@@ -146,7 +146,6 @@ function markScreen() {
 function fill() {
   $("show-title").value = state.show.title;
   $("show-meta").value = state.show.meta;
-  $("show-format").value = state.show.format;
   markScreen();
   renderGroups();
 }
@@ -190,35 +189,6 @@ function onCount(target) {
   scheduleSave();
 }
 
-function sendHit() {
-  const titleInput = $("hit-title");
-  const title = titleInput.value.trim();
-  if (!title) {
-    titleInput.classList.add("shake");
-    titleInput.focus();
-    return;
-  }
-  const note = $("hit-note").value.trim();
-  const item = {
-    title,
-    subtitle: note,
-    at: Date.now(),
-    spotId: "",
-  };
-  state.current = {
-    kicker: "正在開出",
-    title,
-    subtitle: note,
-    at: item.at,
-    spotId: "",
-    groupId: activeGroup().id,
-  };
-  titleInput.value = "";
-  $("hit-note").value = "";
-  save();
-  titleInput.focus();
-}
-
 document.addEventListener("compositionstart", () => { composing = true; });
 document.addEventListener("compositionend", (event) => {
   composing = false;
@@ -231,20 +201,6 @@ document.addEventListener("input", (event) => {
   onBound(event.target);
   onCount(event.target);
 });
-
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" || event.isComposing) return;
-  if (event.target.id === "hit-title" || event.target.id === "hit-note") {
-    event.preventDefault();
-    sendHit();
-  }
-});
-
-$("hit-title").addEventListener("animationend", () => {
-  $("hit-title").classList.remove("shake");
-});
-
-$("hit-send").addEventListener("click", sendHit);
 
 $("screen-switch").addEventListener("click", (event) => {
   const button = event.target.closest("[data-screen]");
