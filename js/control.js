@@ -30,7 +30,8 @@ function countsFromSpots(spots) {
 }
 
 function normalize(data) {
-  data.show = Object.assign({ title: "", meta: "", format: "", host: "" }, data.show || {});
+  data.show = Object.assign({ title: "", meta: "", format: "", host: "", topText: "", bottomText: "", bannerVisible: true }, data.show || {});
+  data.show.bannerVisible = data.show.bannerVisible !== false;
   data.current = Object.assign({
     kicker: "正在開出",
     title: "等待開卡",
@@ -108,9 +109,9 @@ async function save() {
       body: JSON.stringify(state),
     });
     if (!response.ok) throw new Error("save failed");
-    setStatus("已更新畫面", "ok");
+    setStatus("已更新直播畫面", "ok");
   } catch (error) {
-    setStatus("更新失敗，確認這個視窗是用控制台開的", "bad");
+    setStatus("更新失敗，請重新整理控制台", "bad");
   }
 }
 
@@ -146,6 +147,8 @@ function markScreen() {
 function fill() {
   $("show-title").value = state.show.title;
   $("show-meta").value = state.show.meta;
+  $("show-top").value = state.show.topText || "";
+  $("show-bottom").value = state.show.bottomText || "";
   markScreen();
   renderGroups();
 }
@@ -202,6 +205,20 @@ document.addEventListener("input", (event) => {
   onCount(event.target);
 });
 
+$("banner-send").addEventListener("click", () => {
+  if (!state) return;
+  state.show.topText = $("show-top").value;
+  state.show.bottomText = $("show-bottom").value;
+  state.show.bannerVisible = true;
+  save();
+});
+
+$("banner-hide").addEventListener("click", () => {
+  if (!state) return;
+  state.show.bannerVisible = false;
+  save();
+});
+
 $("screen-switch").addEventListener("click", (event) => {
   const button = event.target.closest("[data-screen]");
   if (!button || !state || button.dataset.screen === state.screen) return;
@@ -232,7 +249,7 @@ $("remove-group").addEventListener("click", () => {
   if (state.groups.length <= 1) return;
   const group = activeGroup();
   const label = group.code.trim() || "這一團";
-  if ((group.sold || group.open || group.code.trim()) && !confirm(`移掉${label}？`)) return;
+  if ((group.sold || group.open || group.code.trim()) && !confirm(`要移除「${label}」嗎？`)) return;
   const index = state.groups.findIndex((item) => item.id === group.id);
   state.groups.splice(index, 1);
   useGroup(state.groups[Math.max(0, index - 1)].id);
@@ -246,9 +263,9 @@ async function load() {
     if (!response.ok) throw new Error("load failed");
     state = normalize(await response.json());
     fill();
-    setStatus("已連上畫面", "ok");
+    setStatus("已連上直播畫面", "ok");
   } catch (error) {
-    setStatus("連不上。請用 start.bat 開啟後重整", "bad");
+    setStatus("連不上伺服器。請先執行 start.bat，再重新整理", "bad");
   }
 }
 
@@ -266,7 +283,7 @@ async function loadPhotos() {
     $("photo-folder").value = data.folder || "";
     photoStatus(data);
   } catch (error) {
-    $("photo-status").textContent = "跑馬燈讀不到。請用 start.bat 開啟後重整。";
+    $("photo-status").textContent = "照片讀取失敗。請先執行 start.bat，再重新整理。";
     $("photo-status").classList.add("is-bad");
   }
 }
@@ -286,29 +303,10 @@ $("photo-save").addEventListener("click", async () => {
     photoStatus(data);
     if (!response.ok) status.classList.add("is-bad");
   } catch (error) {
-    status.textContent = "存不進去。請用 start.bat 開啟後再試。";
+    status.textContent = "資料夾設定失敗。請先執行 start.bat，再試一次。";
     status.classList.add("is-bad");
   }
 });
-
-function applyPreviewZoom(percent) {
-  const ratio = Math.min(100, Math.max(40, Number(percent) || 100)) / 100;
-  const monitor = document.querySelector(".monitor");
-  monitor.style.width = `${Math.round(480 * ratio)}px`;
-  monitor.style.height = `${Math.round(270 * ratio)}px`;
-  monitor.querySelector("iframe").style.transform = `scale(${0.25 * ratio})`;
-  $("preview-zoom").value = String(Math.round(ratio * 100));
-  $("preview-zoom-label").textContent = `${Math.round(ratio * 100)}%`;
-  try { localStorage.setItem("cardbeamz-preview-zoom", String(Math.round(ratio * 100))); } catch (error) {}
-}
-
-$("preview-zoom").addEventListener("input", () => applyPreviewZoom($("preview-zoom").value));
-
-try {
-  applyPreviewZoom(localStorage.getItem("cardbeamz-preview-zoom") || 100);
-} catch (error) {
-  applyPreviewZoom(100);
-}
 
 load();
 loadPhotos();

@@ -29,6 +29,13 @@ function text(selector, value) {
   return node;
 }
 
+function paintBanner(selector, value) {
+  const node = document.querySelector(selector);
+  const label = String(value || "").replace(/^\s+|\s+$/g, "");
+  node.textContent = label;
+  node.hidden = !label;
+}
+
 function whole(value) {
   const number = Number(value);
   return Number.isFinite(number) && number >= 0 ? Math.floor(number) : null;
@@ -142,6 +149,9 @@ function render(state) {
   const meta = document.querySelector("[data-meta]");
   meta.textContent = show.meta || "";
   meta.hidden = !show.meta;
+  const bannersOn = show.bannerVisible !== false;
+  paintBanner("[data-top-text]", bannersOn ? show.topText : "");
+  paintBanner("[data-bottom-text]", bannersOn ? show.bottomText : "");
 
   const groups = groupsOf(state);
   const sameGroups = groups.map((group) => group.id).join("|") === shownGroups.map((group) => group.id).join("|");

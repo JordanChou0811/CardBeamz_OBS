@@ -19,7 +19,7 @@
       <div id="status">讀取中…</div>
     </header>
 
-    <p class="banner">開播前改成這一團的標題、已售和未售，OBS 會跟著變。</p>
+    <p class="banner">在這裡修改的內容，會同步顯示到 OBS 直播畫面。</p>
 
     <div class="screen-switch" id="screen-switch">
       <button type="button" class="btn" data-screen="live">團拆畫面</button>
@@ -27,58 +27,55 @@
       <button type="button" class="btn" data-screen="brb">休息中</button>
       <button type="button" class="btn" data-screen="end">直播結束</button>
     </div>
-    <p class="muted screen-hint">按一下，同一個 OBS 來源會整面換成這個畫面。</p>
+    <p class="muted screen-hint">按下按鈕後，直播畫面會立刻切換成對應場景。</p>
 
     <div class="layout">
       <section class="card">
-        <h2>這一團</h2>
+        <h2>直播資訊</h2>
         <div class="fields">
-          <label>標題<input id="show-title" data-show="title" autocomplete="off" placeholder="2024-25 Prizm Basketball"></label>
-          <label>補充<input id="show-meta" data-show="meta" autocomplete="off" placeholder="Hobby Case × 1"></label>
+          <label>標題<input id="show-title" data-show="title" autocomplete="off" placeholder="例如 2024-25 Prizm Basketball"></label>
+          <label>右上角標籤<input id="show-meta" data-show="meta" autocomplete="off" placeholder="可不填，例如 Hobby Case × 1"></label>
+          <label>拆卡區上方文字<textarea id="show-top" rows="3" placeholder="可換行，輸入後請按下方按鈕才會顯示"></textarea></label>
+          <label>拆卡區下方文字<textarea id="show-bottom" rows="3" placeholder="可換行，輸入後請按下方按鈕才會顯示"></textarea></label>
+          <div class="banner-actions">
+            <button type="button" class="btn primary" id="banner-send">更新文字</button>
+            <button type="button" class="btn" id="banner-hide">隱藏文字</button>
+          </div>
         </div>
-        <p class="muted">改完會立刻出現在 OBS，不用重整來源。</p>
+        <p class="muted">標題和右上角標籤改完會立刻更新。拆卡區文字要按「更新文字」才會出現。按「隱藏文字」可先不顯示，輸入內容會保留。</p>
       </section>
 
-      <aside class="card monitor-card">
-        <div class="monitor-bar">
-          <h2>OBS 預覽</h2>
-          <label class="preview-zoom">縮放
-            <input id="preview-zoom" type="range" min="40" max="100" value="100">
-            <span id="preview-zoom-label">100%</span>
-          </label>
-        </div>
-        <div class="monitor">
-          <iframe src="/overlay.html?preview=1" title="畫面預覽"></iframe>
-        </div>
+      <aside class="card">
+        <h2>OBS 設定</h2>
         <ol class="steps">
-          <li>OBS 來源選 Browser，貼下面的網址。不要加上 preview。</li>
-          <li>寬度 1920、高度 1080，這個來源放最上層。</li>
-          <li>拆卡鏡頭放最底層，不要鋪滿。只放在中間空窗：X 336、Y 134、寬 1044、高 830。</li>
-          <li>臉部鏡頭放中間層，對齊左上角粉框：X 20、Y 134、寬 300、高 220。</li>
-          <li>Excel 用視窗擷取，放在拆卡鏡頭上面、瀏覽器下面：X 1380、Y 134、寬 520、高 830。</li>
+          <li>在 OBS 新增「瀏覽器」來源，貼上下方網址。</li>
+          <li>將瀏覽器來源設為寬 1920、高 1080，並放在最上層。</li>
+          <li>拆卡鏡頭放在最底層，只對準中間透明區：X 336、Y 134、寬 1044、高 830。</li>
+          <li>臉部鏡頭放在中間層，對準左上角粉框：X 20、Y 134、寬 300、高 220。</li>
+          <li>Excel 用「視窗擷取」，放在拆卡鏡頭上方、瀏覽器來源下方：X 1380、Y 134、寬 520、高 830。</li>
         </ol>
-        <label>瀏覽器來源網址<input id="obs-url" readonly value="http://127.0.0.1:8765/overlay.html"></label>
+        <label>OBS 瀏覽器來源網址<input id="obs-url" readonly value="http://127.0.0.1:8765/overlay.html"></label>
       </aside>
 
       <section class="card photo-card">
         <h2>左側照片輪播</h2>
         <div class="photo-fields">
-          <label>照片資料夾<input id="photo-folder" autocomplete="off" spellcheck="false" placeholder="留空就用專案裡的 photos 資料夾"></label>
+          <label>照片資料夾<input id="photo-folder" autocomplete="off" spellcheck="false" placeholder="留空就使用預設的 photos 資料夾"></label>
           <button type="button" class="btn" id="photo-save">使用這個資料夾</button>
         </div>
         <p class="muted" id="photo-status"></p>
       </section>
 
       <section class="card spots-card">
-        <h2>坑位</h2>
+        <h2>各團資料</h2>
         <div class="group-tabs" id="group-tabs"></div>
         <div class="group-edit">
           <label>團號<input id="group-code" data-group-code autocomplete="off" placeholder="例如 101 或 晚場"></label>
           <button type="button" class="btn" id="add-group">加一團</button>
           <button type="button" class="btn danger" id="remove-group">移除此團</button>
         </div>
-        <p class="muted">最多三團。團號、已售、未售和 BOUNTY 會一起顯示在下方，並跟著輪流切換。團號可以打中文。</p>
-        <label class="group-bounty">這一團 BOUNTY<input id="bounty" data-bounty autocomplete="off" placeholder="湖人 Silver $80 · 勇士 Auto $120 · 任何 Kaboom $200"></label>
+        <p class="muted">最多可設定三團。直播畫面下方會輪流顯示各團的團號、已售、未售和 BOUNTY。團號可以輸入中文。</p>
+        <label class="group-bounty">本團 BOUNTY<input id="bounty" data-bounty autocomplete="off" placeholder="例如 湖人 Silver $80 · 勇士 Auto $120"></label>
         <div class="count-fields">
           <label>已售<input id="sold-count" type="number" min="0" step="1" inputmode="numeric"></label>
           <label>未售<input id="open-count" type="number" min="0" step="1" inputmode="numeric"></label>

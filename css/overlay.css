@@ -294,6 +294,37 @@ body.preview .cam-hint {
   .bottom.is-swap { animation: none; }
 }
 
+.text-banner {
+  position: absolute;
+  left: 348px;
+  width: 1020px;
+  z-index: 2;
+  padding: 0 8px;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  white-space: pre-wrap;
+  overflow: hidden;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.85),
+    0 0 16px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.text-banner[hidden] { display: none; }
+
+.text-banner-top {
+  top: 146px;
+  max-height: 140px;
+}
+
+.text-banner-bottom {
+  bottom: 128px;
+  max-height: 160px;
+}
+
 .excel-note {
   display: none;
   position: absolute;

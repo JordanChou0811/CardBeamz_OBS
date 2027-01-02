@@ -120,7 +120,7 @@ def photos_payload():
         for name, mtime in files
     ]
     if not images:
-        message = "這個資料夾裡還沒有照片。把 jpg 或 png 放進去就會出現在畫面上。"
+        message = "這個資料夾裡還沒有照片。放入 jpg 或 png 後，就會顯示在直播畫面左側。"
     else:
         message = f"已載入 {len(images)} 張照片"
         if truncated:
@@ -138,7 +138,7 @@ def photos_payload():
 
 def save_photo_folder(incoming):
     if not isinstance(incoming, dict):
-        raise PhotoError("格式不對。")
+        raise PhotoError("資料夾路徑格式不正確。")
     raw = str(incoming.get("folder") or "").strip().strip('"')
     if len(raw) > 1000:
         raise PhotoError("路徑太長了。")
